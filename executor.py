@@ -63,7 +63,9 @@ class Executor:
             )
 
         if not plan.safety.allowed:
-            aborted = plan.model_copy(update={"status": PlanStatus.ABORTED})
+            aborted = plan.model_copy(
+                update={"steps": [], "status": PlanStatus.ABORTED}
+            )
             return ExecutionResult(
                 plan=aborted,
                 step_results=[],
